@@ -45,6 +45,7 @@ jobs:
         tag: "${{ github.run_number }}_${{ github.run_id }}"
         toolpath: "reportgeneratortool"
     - name: Create Code Coverage Report
+      if: hashFiles('src/Pure.Serialization.Json/**/*.cs', '!src/Pure.Serialization.Json/obj/**') != ''
       uses: irongut/CodeCoverageSummary@v1.3.0
       with:
         filename: "Cobertura.xml"
@@ -57,6 +58,7 @@ jobs:
         output: both
         thresholds: "${{ env.COVERAGE_THRESHOLD }} ${{ env.COVERAGE_WARNING_THRESHOLD }}"
     - name: Add Coverage PR Comment
+      if: hashFiles('src/Pure.Serialization.Json/**/*.cs', '!src/Pure.Serialization.Json/obj/**') != ''
       uses: marocchino/sticky-pull-request-comment@v4
       continue-on-error: true
       with:
@@ -65,4 +67,5 @@ jobs:
     - name: Restore .NET tools
       run: dotnet tool restore
     - name: Run mutation test
+      if: hashFiles('src/Pure.Serialization.Json/**/*.cs', '!src/Pure.Serialization.Json/obj/**') != ''
       run: dotnet stryker --mutation-level Complete --break-at ${{ env.MUTATION_THRESHOLD }}
